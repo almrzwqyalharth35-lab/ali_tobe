@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Ali Tobe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Cairo',sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#0b1225,#000);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:90%;
+  max-width:900px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(15px);
+  border-radius:25px;
+  padding:30px;
+  box-shadow:0 25px 60px rgba(0,0,0,.7);
+  animation:fade 1s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1}
+}
+
+/* ====== عداد المشاهدات ====== */
+.views{
+  position:fixed;
+  left:20px;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,.6);
+  border:1px solid #00eaff;
+  padding:12px 18px;
+  border-radius:30px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  box-shadow:0 0 20px #00eaff;
+}
+
+.views span{
+  font-size:20px;
+}
+
+/* ====== البروفايل ====== */
+.profile{
+  text-align:center;
+}
+
+.avatar{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  border:4px solid #00eaff;
+  box-shadow:0 0 30px #00eaff;
+  transition:.4s;
+}
+
+.avatar:hover{
+  transform:scale(1.1) rotate(2deg);
+}
+
+.name{
+  font-size:38px;
+  margin:15px 0 0;
+  text-shadow:0 0 15px #00eaff;
+}
+
+.user{
+  opacity:.8;
+  margin-bottom:15px;
+}
+
+.copy{
+  background:linear-gradient(135deg,#00eaff,#4facfe);
+  border:none;
+  padding:8px 22px;
+  border-radius:20px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.copy:hover{
+  transform:scale(1.1);
+}
+
+/* ====== الأقسام ====== */
+.section{
+  margin-top:40px;
+}
+
+.section h2{
+  border-right:5px solid #00eaff;
+  padding-right:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:rgba(255,255,255,.1);
+  padding:20px;
+  border-radius:20px;
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 15px 35px rgba(0,0,0,.7);
+}
+
+.card a{
+  color:#00eaff;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* ====== الأصدقاء ====== */
+.friend{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+
+.heart{
+  color:#ff4d6d;
+  font-size:28px;
+  animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+  50%{transform:scale(1.4)}
+}
+
+.footer{
+  margin-top:30px;
+  text-align:center;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- عداد المشاهدات -->
+<div class="views">
+  <span>👁️</span>
+  <span id="views">0</span>
+</div>
+
+<div class="container">
+
+  <div class="profile">
+    <img src="logo.png" class="avatar" alt="Ali Tobe">
+    <div class="name">Ali Tobe</div>
+    <div class="user">@ali_tobe</div>
+    <button class="copy" onclick="copyUser()">نسخ اليوزر</button>
+    <div id="copied"></div>
+  </div>
+
+  <div class="section">
+    <h2>سيرفرات الديسكورد 🎮</h2>
+    <div class="grid">
+      <div class="card">
+        THE NORTH RP<br>
+        <a href="https://discord.gg/RWqG8PJg" target="_blank">دخول</a>
+      </div>
+      <div class="card">
+        Wnasah Time RP<br>
+        <a href="https://discord.gg/MeVbgK3d" target="_blank">دخول</a>
+      </div>
+      <div class="card">
+        City Roleplay<br>
+        <a href="https://discord.gg/WAx3DZ2S" target="_blank">دخول</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>أصدقائي المفضلين ❤️</h2>
+    <div class="grid">
+      <div class="card friend">
+        <div class="heart">❤️</div>
+        اسامة الجزائري
+      </div>
+      <div class="card friend">
+        <div class="heart">❤️</div>
+        ☈ | Kar4vex | ☈
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2026 Ali Tobe
+  </div>
+
+</div>
+
+<script>
+/* نسخ اليوزر */
+function copyUser(){
+  navigator.clipboard.writeText("ali_tobe");
+  copied.innerText="✔ تم النسخ";
+  setTimeout(()=>copied.innerText="",1500);
+}
+
+/* عداد المشاهدات */
+let views = localStorage.getItem("views");
+if(!views){views=0;}
+views++;
+localStorage.setItem("views",views);
+document.getElementById("views").innerText = views;
+</script>
+
+</body>
+</html>
